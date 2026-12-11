@@ -29,7 +29,9 @@ provenance JSON under `data/derived/sec/`. This directory is ignored by Git. The
 manifest records the SEC URL, import time, snapshot hash, CIK, entity name, source filing
 accession and date, plus the US-GAAP tag selected for every field. The CSV uses
 USD **millions**, a positive capital expenditure outflow, and fiscal-period end
-dates as labels. A saved snapshot can be reprocessed without network access:
+dates as labels. If normalization fails, the raw snapshot is still saved for
+inspecting the issuer's disclosed concepts. A saved snapshot can be reprocessed
+without network access:
 
 ```powershell
 finlab-sec-import --input-json data/derived/sec/CIK0000000000_companyfacts.json --years 4
@@ -45,12 +47,30 @@ before using an output CSV. A fiscal-year end date is not necessarily the
 calendar year-end. `OperatingIncomeLoss` is mapped to the existing `ebit`
 column as an operating-income proxy; it is not necessarily identical to EBIT.
 The `NetIncomeLoss` and `ProfitLoss` tags may also differ in treatment of
-noncontrolling interests. Reconcile these definitions before valuation.
+noncontrolling interests. When `Liabilities` is absent, total liabilities are
+derived from `Assets - StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest`
+within the same filing, less `RedeemableNoncontrollingInterestEquityCarryingAmount`
+when disclosed separately. `ReceivablesNetCurrent` may include items beyond trade
+accounts receivable, and `InterestExpenseDebt` may not include every financing
+cost. The chosen tag or derivation is recorded for each field. Reconcile these
+definitions before valuation.
 
 The CSV can be passed to `finlab-research` with `--financial-data`. Supply a
 separate DCF assumptions file with consistent USD-million amounts and shares in
 millions; the command rejects the bundled synthetic assumptions for custom
 financial data. Valuation assumptions are researcher inputs, not SEC facts.
+
+## Real-data regression fixture
+
+`tests/fixtures/walmart_fy2026_companyfacts_subset.json` contains only the
+FY2026 US-GAAP facts used by this importer from Walmart Inc. (CIK 0000104169).
+It was retrieved on 2026-12-11 from the SEC Company Facts API and reconciled
+to Walmart's [FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm).
+It is a small regression fixture, not a full filing or a current-data feed.
+The [SEC reuse policy](https://www.sec.gov/about/webmaster-frequently-asked-questions)
+allows reuse of public EDGAR filing content. See the
+[data check](../reports/real/walmart_sec_data_check.md) for the four-year import
+and accounting reconciliation.
 
 ## Adding a real-company case
 

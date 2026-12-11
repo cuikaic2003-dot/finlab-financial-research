@@ -1,0 +1,252 @@
+{
+  "cik": 104169,
+  "entityName": "Walmart Inc.",
+  "_source": {
+    "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+    "accessed": "2026-12-11",
+    "scope": "FY2026 US-GAAP facts used by FinLab importer"
+  },
+  "facts": {
+    "us-gaap": {
+      "Assets": {
+        "units": {
+          "USD": [
+            {
+              "end": "2026-01-31",
+              "val": 284668000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      },
+      "AssetsCurrent": {
+        "units": {
+          "USD": [
+            {
+              "end": "2026-01-31",
+              "val": 84874000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      },
+      "CashAndCashEquivalentsAtCarryingValue": {
+        "units": {
+          "USD": [
+            {
+              "end": "2026-01-31",
+              "val": 10727000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      },
+      "CostOfRevenue": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-02-01",
+              "end": "2026-01-31",
+              "val": 535395000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13",
+              "frame": "CY2025"
+            }
+          ]
+        }
+      },
+      "InterestExpenseDebt": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-02-01",
+              "end": "2026-01-31",
+              "val": 2318000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13",
+              "frame": "CY2025"
+            }
+          ]
+        }
+      },
+      "InventoryNet": {
+        "units": {
+          "USD": [
+            {
+              "end": "2026-01-31",
+              "val": 58851000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      },
+      "LiabilitiesCurrent": {
+        "units": {
+          "USD": [
+            {
+              "end": "2026-01-31",
+              "val": 107469000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      },
+      "NetCashProvidedByUsedInOperatingActivities": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-02-01",
+              "end": "2026-01-31",
+              "val": 41565000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13",
+              "frame": "CY2025"
+            }
+          ]
+        }
+      },
+      "NetIncomeLoss": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-02-01",
+              "end": "2026-01-31",
+              "val": 21893000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      },
+      "OperatingIncomeLoss": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-02-01",
+              "end": "2026-01-31",
+              "val": 29825000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13",
+              "frame": "CY2025"
+            }
+          ]
+        }
+      },
+      "PaymentsToAcquirePropertyPlantAndEquipment": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-02-01",
+              "end": "2026-01-31",
+              "val": 26642000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13",
+              "frame": "CY2025"
+            }
+          ]
+        }
+      },
+      "ReceivablesNetCurrent": {
+        "units": {
+          "USD": [
+            {
+              "end": "2026-01-31",
+              "val": 11172000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      },
+      "RedeemableNoncontrollingInterestEquityCarryingAmount": {
+        "units": {
+          "USD": [
+            {
+              "end": "2026-01-31",
+              "val": 293000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      },
+      "Revenues": {
+        "units": {
+          "USD": [
+            {
+              "start": "2025-02-01",
+              "end": "2026-01-31",
+              "val": 713163000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13",
+              "frame": "CY2025"
+            }
+          ]
+        }
+      },
+      "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+        "units": {
+          "USD": [
+            {
+              "end": "2026-01-31",
+              "val": 105887000000,
+              "accn": "0000104169-26-000055",
+              "fy": 2026,
+              "fp": "FY",
+              "form": "10-K",
+              "filed": "2026-03-13"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

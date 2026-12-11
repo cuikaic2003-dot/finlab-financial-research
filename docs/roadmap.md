@@ -13,7 +13,8 @@ Status terms: **Completed** means implemented and covered by basic tests;
 - **Completed:** synthetic end-to-end case and Markdown report.
 - **Completed:** standard-library tests and optional pytest configuration.
 - **Completed:** SEC Company Facts annual importer with filing and field provenance.
-- **Planned:** sourced real-company case after data licensing review.
+- **Completed:** Walmart SEC FY2026 data regression and four-year source check.
+- **Planned:** sourced real-company valuation case with independently justified assumptions.
 
 ## v0.2.0 — Portfolio analysis
 

@@ -15,6 +15,8 @@ from finlab.data.sec_companyfacts import (
     normalize_cik,
 )
 
+REAL_SEC_FIXTURE = Path(__file__).parent / "fixtures/walmart_fy2026_companyfacts_subset.json"
+
 
 def companyfacts_fixture() -> dict:
     facts: dict[str, dict] = {}
@@ -42,6 +44,16 @@ def companyfacts_fixture() -> dict:
 
 
 class SECCompanyFactsTests(unittest.TestCase):
+    def test_real_walmart_fy2026_subset_matches_filing(self) -> None:
+        payload = json.loads(REAL_SEC_FIXTURE.read_text(encoding="utf-8"))
+        periods, sources = normalize_annual_companyfacts(payload, years=1)
+
+        self.assertEqual(periods[0].period, "2026-01-31")
+        self.assertEqual(periods[0].revenue, 713_163.0)
+        self.assertEqual(periods[0].total_assets, 284_668.0)
+        self.assertEqual(periods[0].total_liabilities, 178_488.0)
+        self.assertEqual(sources[0]["accession"], "0000104169-26-000055")
+
     def test_fetch_uses_padded_cik_and_declared_contact(self) -> None:
         response = io.BytesIO(json.dumps(companyfacts_fixture()).encode("utf-8"))
         with patch("finlab.data.sec_companyfacts.urlopen", return_value=response) as opener:
@@ -69,6 +81,40 @@ class SECCompanyFactsTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "missing: interest_expense"):
             normalize_annual_companyfacts(payload, years=2)
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            with self.assertRaisesRegex(ValueError, "SEC snapshot saved at"):
+                import_companyfacts(payload, temporary_directory, years=2)
+            snapshot = Path(temporary_directory) / "CIK0000000001_companyfacts.json"
+            self.assertTrue(snapshot.exists())
+
+    def test_derived_liabilities_exclude_redeemable_noncontrolling_interest(self) -> None:
+        payload = companyfacts_fixture()
+        facts = payload["facts"]["us-gaap"]
+        del facts["Liabilities"]
+        for tag, value in (
+            ("StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", 2_000_000),
+            ("RedeemableNoncontrollingInterestEquityCarryingAmount", 250_000),
+        ):
+            facts[tag] = {
+                "units": {
+                    "USD": [
+                        {
+                            "end": "2024-12-31",
+                            "val": value,
+                            "accn": "0000000001-25-001",
+                            "form": "10-K",
+                            "filed": "2025-02-01",
+                        }
+                    ]
+                }
+            }
+
+        periods, sources = normalize_annual_companyfacts(payload, years=1)
+
+        self.assertEqual(periods[0].total_liabilities, 2.75)
+        source = sources[0]["us_gaap_tags"]["total_liabilities"]
+        self.assertIn("RedeemableNoncontrollingInterestEquityCarryingAmount", source)
 
     def test_exports_reproducible_snapshot_csv_and_provenance(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

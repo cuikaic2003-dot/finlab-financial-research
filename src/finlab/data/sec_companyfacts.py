@@ -20,8 +20,8 @@ SEC_API = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 # records the concept actually used and never substitutes a missing value with 0.
 CONCEPTS: dict[str, tuple[str, ...]] = {
     "revenue": (
-        "RevenueFromContractWithCustomerExcludingAssessedTax",
         "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
         "SalesRevenueNet",
     ),
     "cost_of_goods_sold": (
@@ -39,9 +39,10 @@ CONCEPTS: dict[str, tuple[str, ...]] = {
     "accounts_receivable": (
         "AccountsReceivableNetCurrent",
         "AccountsNotesAndOtherReceivablesNetCurrent",
+        "ReceivablesNetCurrent",
     ),
     "inventory": ("InventoryNet",),
-    "interest_expense": ("InterestExpense", "InterestAndDebtExpense"),
+    "interest_expense": ("InterestExpense", "InterestAndDebtExpense", "InterestExpenseDebt"),
     "operating_cash_flow": ("NetCashProvidedByUsedInOperatingActivities",),
     "capital_expenditure": ("PaymentsToAcquirePropertyPlantAndEquipment",),
 }
@@ -98,24 +99,65 @@ def _facts_for(payload: dict, tag: str) -> list[dict]:
     return facts if isinstance(facts, list) else []
 
 
-def _select_field(
-    payload: dict, field: str, accession: str, start: str, end: str
+def _select_tags(
+    payload: dict,
+    tags: tuple[str, ...],
+    instant: bool,
+    accession: str,
+    start: str,
+    end: str,
 ) -> tuple[float, str] | None:
-    for tag in CONCEPTS[field]:
+    for tag in tags:
         matches = [
             fact
             for fact in _facts_for(payload, tag)
             if fact.get("accn") == accession
             and fact.get("end") == end
-            and ("start" not in fact if field in INSTANT_FIELDS else fact.get("start") == start)
+            and ("start" not in fact if instant else fact.get("start") == start)
             and isinstance(fact.get("val"), (int, float))
         ]
         if matches:
             values = {float(fact["val"]) for fact in matches}
             if len(values) != 1:
-                raise ValueError(f"conflicting SEC facts for {field} in {accession}")
+                raise ValueError(f"conflicting SEC facts for {tag} in {accession}")
             return values.pop(), tag
     return None
+
+
+def _select_field(
+    payload: dict, field: str, accession: str, start: str, end: str
+) -> tuple[float, str] | None:
+    selected = _select_tags(
+        payload, CONCEPTS[field], field in INSTANT_FIELDS, accession, start, end
+    )
+    if selected is not None or field != "total_liabilities":
+        return selected
+    assets = _select_tags(payload, CONCEPTS["total_assets"], True, accession, start, end)
+    equity = _select_tags(
+        payload,
+        ("StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",),
+        True,
+        accession,
+        start,
+        end,
+    )
+    if assets is None or equity is None:
+        return None
+    redeemable = _select_tags(
+        payload,
+        ("RedeemableNoncontrollingInterestEquityCarryingAmount",),
+        True,
+        accession,
+        start,
+        end,
+    )
+    liabilities = assets[0] - equity[0] - (redeemable[0] if redeemable else 0)
+    if liabilities < 0:
+        raise ValueError(f"derived liabilities are negative in {accession}")
+    source = f"{assets[1]} - {equity[1]}"
+    if redeemable:
+        source += f" - {redeemable[1]}"
+    return liabilities, source
 
 
 def normalize_annual_companyfacts(
@@ -197,7 +239,6 @@ def import_companyfacts(
 ) -> tuple[Path, Path, Path]:
     """Save the source snapshot, normalized CSV and field-level provenance."""
     cik = normalize_cik(payload.get("cik", ""))
-    periods, sources = normalize_annual_companyfacts(payload, years=years)
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
     prefix = f"CIK{cik}"
@@ -206,6 +247,10 @@ def import_companyfacts(
     manifest_path = directory / f"{prefix}_provenance.json"
     raw_text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     raw_path.write_text(raw_text, encoding="utf-8")
+    try:
+        periods, sources = normalize_annual_companyfacts(payload, years=years)
+    except ValueError as exc:
+        raise ValueError(f"{exc}; SEC snapshot saved at {raw_path}") from exc
     with csv_path.open("w", encoding="utf-8", newline="") as handle:
         fieldnames = [field.name for field in fields(FinancialPeriod)]
         writer = csv.DictWriter(handle, fieldnames=fieldnames)

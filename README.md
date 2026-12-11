@@ -129,6 +129,8 @@ FINLAB/
 `data/derived/sec/` 保存原始 JSON、规范化 CSV 和逐字段来源记录。请求时需设置包含
 联系邮箱的 User-Agent。缺少必需字段时程序会报错，不会自动填零。使用真实公司数据
 进行 DCF 前，需另行编写与数据单位一致的估值假设。详见[数据来源说明](docs/data_sources.md)。
+已用 Walmart 的真实 SEC 数据完成[四年数据核对](reports/real/walmart_sec_data_check.md)，
+其中不包含真实公司的 DCF 估值。
 
 ## English
 
@@ -147,6 +149,9 @@ finlab-sec-import --cik YOUR_CIK --years 4
 
 See [data sources](docs/data_sources.md) for supported filings, tag mapping,
 missing-field behavior and the steps needed before using a real-company DCF.
+The [Walmart SEC data check](reports/real/walmart_sec_data_check.md) records one
+live four-year import and a reconciled FY2026 regression fixture. It does not
+include a real-company valuation.
 
 ### Scope and research principles
 
