@@ -1,0 +1,14 @@
+{
+  "base_revenue": 1110.0,
+  "revenue_growth": [0.09, 0.08, 0.07, 0.06, 0.05],
+  "ebit_margin": [0.166, 0.169, 0.172, 0.174, 0.175],
+  "tax_rate": 0.25,
+  "depreciation_pct_revenue": 0.045,
+  "capex_pct_revenue": 0.06,
+  "nwc_pct_revenue": 0.16,
+  "wacc": 0.1,
+  "terminal_growth": 0.025,
+  "net_debt": 180.0,
+  "shares_outstanding": 100.0
+}
+

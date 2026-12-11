@@ -1,0 +1,6 @@
+period,revenue,cost_of_goods_sold,ebit,net_income,total_assets,total_liabilities,current_assets,current_liabilities,cash,accounts_receivable,inventory,interest_expense,operating_cash_flow,capital_expenditure
+2022,820,500,112,70,1050,470,390,215,90,115,140,18,104,48
+2023,910,545,132,82,1140,490,425,225,105,122,148,17,121,52
+2024,1010,594,158,99,1240,505,470,230,124,130,151,16,145,58
+2025,1110,644,181,116,1345,520,515,238,146,137,157,15,166,64
+
