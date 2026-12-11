@@ -12,6 +12,7 @@ Status terms: **Completed** means implemented and covered by basic tests;
 - **Completed:** WACC / terminal-growth sensitivity matrix.
 - **Completed:** synthetic end-to-end case and Markdown report.
 - **Completed:** standard-library tests and optional pytest configuration.
+- **Completed:** SEC Company Facts annual importer with filing and field provenance.
 - **Planned:** sourced real-company case after data licensing review.
 
 ## v0.2.0 — Portfolio analysis

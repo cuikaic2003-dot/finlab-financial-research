@@ -26,6 +26,7 @@ dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.scripts]
 finlab-research = "finlab.cli:main"
+finlab-sec-import = "finlab.data.sec_companyfacts:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

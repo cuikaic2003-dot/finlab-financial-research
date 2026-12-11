@@ -21,6 +21,7 @@ Thumbs.db
 
 data/raw/*
 !data/raw/.gitkeep
+data/derived/*
 reports/generated/*
 !reports/generated/.gitkeep
 !reports/generated/synthetic_company_research.md
